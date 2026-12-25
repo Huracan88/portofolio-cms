@@ -32,6 +32,7 @@ use Illuminate\Support\Str;
  * @property-read string $title
  * @property-read string|null $excerpt
  * @property-read string|null $description
+ * @property-read Collection<int, Skill> $skills
  * @property-read Collection<int, ProjectGalleryImage> $galleryImages
  */
 class Project extends Model
