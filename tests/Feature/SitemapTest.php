@@ -40,6 +40,7 @@ it('returns an xml sitemap with visible projects and published posts only', func
 
     $content = $response->getContent();
     expect(simplexml_load_string($content))->not->toBeFalse()
+        ->and($content)->toStartWith('<?xml version="1.0" encoding="UTF-8"?>')
         ->and($content)->toContain(url('/projects/visible-project'))
         ->and($content)->not->toContain(url('/projects/hidden-project'))
         ->and($content)->toContain(url('/blog/published-post'))
