@@ -15,7 +15,7 @@
     @foreach ($projects as $project)
     <url>
         <loc>{{ route('projects.show', $project) }}</loc>
-        <lastmod>{{ $project->updated_at->toAtomString() }}</lastmod>
+        <lastmod>{{ ($project->updated_at ?? $project->created_at ?? $project->published_at ?? now())->toAtomString() }}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -30,7 +30,7 @@
     @foreach ($posts as $post)
     <url>
         <loc>{{ route('blog.show', $post) }}</loc>
-        <lastmod>{{ $post->updated_at->toAtomString() }}</lastmod>
+        <lastmod>{{ ($post->updated_at ?? $post->created_at ?? $post->published_at ?? now())->toAtomString() }}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
