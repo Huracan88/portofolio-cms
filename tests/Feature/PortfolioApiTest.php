@@ -126,18 +126,44 @@ it('appends sort_order by default and publishes explicitly on approval', functio
         ->assertSee('Line 1', false);
 });
 
-it('escapes html in descriptions on the public project page', function (): void {
+it('sanitizes html in descriptions on the public project page', function (): void {
     Project::factory()->create([
         'slug' => 'safe-project',
         'title_en' => 'Safe Project',
-        'description_en' => '<script>alert(1)</script>',
+        'description_en' => '<p>Contenido seguro</p><script>alert(1)</script>',
         'is_visible' => true,
     ]);
 
     $this->get('/projects/safe-project?lang=en')
         ->assertSuccessful()
+        ->assertSee('Contenido seguro', false)
+        ->assertDontSee('<script>alert(1)</script>', false)
+        ->assertDontSee('alert(1)', false);
+
+    Project::factory()->create([
+        'slug' => 'escaped-plain-script-project',
+        'title_en' => 'Escaped Plain Script Project',
+        'description_en' => '<script>alert(1)</script>',
+        'is_visible' => true,
+    ]);
+
+    $this->get('/projects/escaped-plain-script-project?lang=en')
+        ->assertSuccessful()
         ->assertSee('&lt;script&gt;', false)
         ->assertDontSee('<script>alert(1)</script>', false);
+
+    Project::factory()->create([
+        'slug' => 'rich-html-project',
+        'title_en' => 'Rich HTML Project',
+        'description_en' => '<h2>Sección</h2><p style="text-align: justify"><strong>Hola</strong> mundo</p><ul><li><p>Uno</p></li></ul>',
+        'is_visible' => true,
+    ]);
+
+    $this->get('/projects/rich-html-project?lang=en')
+        ->assertSuccessful()
+        ->assertSee('<h2>Sección</h2>', false)
+        ->assertSee('<ul>', false)
+        ->assertSee('text-align: justify', false);
 });
 
 it('generates unique slugs automatically and rejects duplicate explicit slugs', function (): void {

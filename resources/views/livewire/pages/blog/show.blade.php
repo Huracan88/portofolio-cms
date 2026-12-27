@@ -39,7 +39,7 @@
 
         @if ($post->body)
             <div class="text-neo-muted leading-relaxed text-base prose prose-neo max-w-none">
-                {!! $post->body !!}
+                {!! str($post->body)->sanitizeHtml() !!}
             </div>
         @endif
     </article>

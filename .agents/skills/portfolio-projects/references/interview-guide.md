@@ -49,26 +49,31 @@ Perfil del autor: desarrollador fullstack senior con **17+ años de experiencia*
 - 1–2 frases (140–280 caracteres): qué es + para quién + principal beneficio.
 - Revisar límite estricto de **500 caracteres** antes de enviar.
 
-### Descripciones (`description_en` / `description_es`) — TEXTO PLANO
+### Descripciones (`description_en` / `description_es`) — HTML SEMÁNTICO
 Estructura recomendada (~200–450 palabras por idioma, adaptable):
+```html
+<p>[Contexto, problema y solución general, con quién lo necesitaba y tu rol si cabe]</p>
+
+<h2>[Título de sección limpio — ej. Funcionalidades principales / Key features]</h2>
+<ul>
+<li><p>[Módulo o funcionalidad clave 1, concreta]</p></li>
+<li><p>[Módulo 2]</p></li>
+<li><p>[Integración técnica relevante]</p></li>
+<li><p>[Seguridad / firma / trazabilidad / rendimiento]</p></li>
+</ul>
+
+<h2>[Desafío técnico / Technical challenge]</h2>
+<p>[1 párrafo breve explicando un reto real y su solución; puedes usar <strong>etiqueta:</strong> al inicio]</p>
+
+<h2>[Mi rol / Impacto — solo si el usuario dio datos o impacto real]</h2>
+<p>[Párrafo corto o lista <ul><li><p>...</p></li></ul> con resultados reales]</p>
 ```
-[1 párrafo: contexto, problema y solución general, con quién lo necesitaba y tu rol si cabe]
-
-[Frase introductoria seguida de dos puntos:]
-- [Módulo o funcionalidad clave 1, concreta]
-- [Módulo 2]
-- [Integración técnica relevante]
-- [Seguridad / firma / trazabilidad / rendimiento]
-
-[Frase introductoria opcional — Desafío técnico / Technical challenge:]
-[1 párrafo breve explicando un reto real y su solución]
-
-[Impacto / Results (solo si el usuario dio datos o impacto real):]
-- [Resultado real 1 o párrafo corto con impacto real]
-```
-Prohibido dentro de `description_*`:
-- Etiquetas HTML (`<p>`, `<br>`, `<ul>`, `<strong>`).
-- Sintaxis Markdown (`**negrita**`, `## encabezados`, `[link](url)` — las URLs mejor en `project_url` o mencionadas como texto plano).
+Reglas de formato:
+- Usa **HTML semántico**: `<p>` para contexto y párrafos, `<h2>` para secciones (títulos limpios sin `:` obligatorio), `<ul><li><p>` para módulos/viñetas, `<strong>` para etiquetas destacadas y `<em>` / `<a href>` cuando aporten.
+- Prohibido dentro de `description_*`:
+  - Encabezados `<h1>` (el título del proyecto ya es `h1`) ni `<img>` (las imágenes van en `cover_media_id` y `gallery`).
+  - Sintaxis Markdown (`**negrita**`, `## encabezados`, `[link](url)` — sale literal; para URLs usa `<a href="...">` o el campo `project_url`).
+- El sitio **justifica automáticamente párrafos y listas por CSS**, por lo que no hace falta poner `style="text-align: justify"` inline (los títulos `h2`/`h3` quedan alineados a la izquierda).
 
 ### Mapeo de skills
 - Llama a `list-skills` antes de mapear para usar exactamente los `name_en` existentes (ej. usar `"REST APIs"` en lugar de `"API"` o `"API REST"`, y `"MySQL / MariaDB"` en lugar de `"MySQL"` para reutilizar el skill e icono existentes).

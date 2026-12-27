@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\Portfolio\ProjectDescriptionHtml;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -32,6 +33,7 @@ use Illuminate\Support\Str;
  * @property-read string $title
  * @property-read string|null $excerpt
  * @property-read string|null $description
+ * @property-read string $description_html
  * @property-read Collection<int, Skill> $skills
  * @property-read Collection<int, ProjectGalleryImage> $galleryImages
  */
@@ -68,6 +70,11 @@ class Project extends Model
     public function getDescriptionAttribute(): ?string
     {
         return $this->{'description_'.app()->getLocale()} ?? $this->description_en;
+    }
+
+    public function getDescriptionHtmlAttribute(): string
+    {
+        return ProjectDescriptionHtml::render($this->description);
     }
 
     public function skills(): BelongsToMany

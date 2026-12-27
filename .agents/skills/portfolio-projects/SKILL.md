@@ -10,9 +10,10 @@ Este skill convierte una entrevista conversacional con el usuario (dueño del po
 ## Arquitectura real del proyecto (verificada)
 
 - **Modelo `Project`**: `title_es`/`title_en` (máx. 200), `excerpt_es`/`excerpt_en` (máx. 500), `description_es`/`description_en` (longText), `slug` único, `image_url`, `project_url`, `repo_url`, `sector` (string), `is_featured`, `is_visible`, `published_at`, `sort_order`.
-- **Renderizado de descripción — CRÍTICO**: `resources/views/livewire/pages/projects/show.blade.php` usa `{!! nl2br(e($project->description)) !!}`.
-  - Se muestra **texto plano con saltos de línea**: párrafos separados por `\n\n` y viñetas con `- `.
-  - **NO uses HTML** (`<p>`, `<ul>`, `<strong>`) ni **Markdown** (`**negrita**`, `## títulos`): salen literalmente en pantalla.
+- **Renderizado de descripción — CRÍTICO**: `resources/views/livewire/pages/projects/show.blade.php` renderiza HTML sanitizado (`$project->description_html` → `Str::sanitizeHtml`) con los estilos `.prose-neo.prose-project` (párrafos y viñetas justificados por CSS, títulos `h2`/`h3` a la izquierda).
+  - **Formato preferido para nuevos proyectos/actualizaciones: HTML semántico** (`<p>`, `<h2>` para títulos de sección — NO uses `<h1>` porque el título del proyecto ya es `h1` —, `<ul><li><p>...</p></li></ul>` para viñetas, `<strong>` para etiquetas destacadas, `<em>`, `<a href>`). NO uses Markdown (`##`, `**`): sale literalmente en pantalla.
+  - El **texto plano legacy** (párrafos con `\n\n`, líneas terminadas en `:` como títulos y viñetas `- `) sigue soportado automáticamente por compatibilidad (la vista lo convierte a HTML y Filament lo convierte al abrir editar), pero para contenido nuevo envía HTML directamente.
+  - No pongas `<img>` dentro de `description` (las imágenes van en `cover_media_id` y `gallery`). El justificado ya lo aplica el CSS global: no hace falta `style` inline.
 - **`image_url`** se renderiza con `asset($project->image_url)`. La API la rellena automáticamente con `storage/media/...` cuando pasas `cover_media_id`.
 - **`is_visible`**: si es `false`, la ruta pública `/projects/{slug}` devuelve **404** (`Show::mount` hace `abort_unless($project->is_visible, 404)`).
 - **`sector`**: los botones de filtro en `/projects` están **hardcodeados** a `['government', 'enterprise']` (en BD hay también proyectos con `fintech`). Avisar al usuario si elige otro sector (no tendrá pestaña de filtro propia en `/projects`, aunque sí salga en "All" y en su página).
@@ -51,6 +52,13 @@ powershell -ExecutionPolicy Bypass -NoProfile -File .agents/skills/portfolio-pro
 ```
 Si `ping` a `production` falla con `401`, pedir al usuario que revise que el token en `.env.coolify` coincide con `PORTFOLIO_API_TOKEN` en Coolify. Si devuelve `503`, la variable no está puesta en el entorno correspondiente.
 
+## Trampa UTF-8 en Windows PowerShell 5.1 (IMPORTANTE)
+
+- **NUNCA** escribas textos con tildes, `ñ`, comillas tipográficas o guiones largos (`–`) dentro de here-strings de un `.ps1` sin BOM ejecutado con `powershell -File`: PS 5.1 lee `.ps1` sin BOM como ANSI y corrompe los caracteres antes de enviarlos a la API.
+- Escribe siempre los archivos JSON de payload y de `alt` **directamente con la herramienta `write`** (UTF-8 limpio) en una ruta temporal, y pásalos con `-JsonFile` (el script los lee en UTF-8 explícito y los envía sin BOM).
+- Para subir imágenes con textos alt en español, pasa también `-JsonFile alt.json` con `{ "alt_es": "...", "alt_en": "..." }` (tiene prioridad sobre `-AltEs`/`-AltEn`).
+- Para invocar la API desde tus scripts, llámala en el mismo proceso (`& $api ...`) en lugar de anidar `powershell -File ... | ConvertFrom-Json`.
+
 ## Reglas de seguridad y control del usuario (OBLIGATORIO)
 
 1. **Nunca inventes datos reales**: no inventes métricas, nombres de clientes, años, resultados económicos, URLs ni tecnologías que el usuario no haya mencionado. Si no se sabe, pregunta o deja el campo opcional en `null`. Puedes redactar mejor lo que el usuario cuenta, no añadir logros falsos.
@@ -87,17 +95,17 @@ Si `ping` a `production` falla con `401`, pedir al usuario que revise que el tok
 - Redacta **ES y EN de forma nativa** (no traducción literal palabra por palabra): tono profesional de desarrollador fullstack senior, claro, concreto, orientado a problema → solución → impacto.
 - Longitudes recomendadas:
   - `excerpt_*`: 140–280 caracteres (máximo técnico 500).
-  - `description_*`: 2–5 párrafos cortos y/o bloques con líneas de introducción terminadas en `:` seguidas de 4–8 viñetas `- ...`, todo en **texto plano con `\n`**. Ejemplo:
-    ```
-    Plataforma geoespacial desarrollada para la administración catastral municipal, integrando cartografía digital y gestión tributaria.
-
-    Funcionalidades principales:
-    - Mapa interactivo con georreferenciación de predios
-    - Motor de valuación conforme a normativa estatal
-    - Integración con el Registro Público de la Propiedad
-
-    Mi contribución:
-    Lideré el diseño de la arquitectura backend en Laravel, el motor de cálculo predial y las integraciones externas.
+  - `description_*`: 2–5 párrafos cortos (`<p>...</p>`) y/o bloques con títulos `<h2>` seguidos de listas de 4–8 viñetas (`<ul><li><p>...</p></li></ul>`), todo en **HTML semántico** (puedes unir bloques con `\n`). Los títulos `h2` se escriben como títulos limpios, **sin `:` final**. Ejemplo:
+    ```html
+    <p>Plataforma geoespacial desarrollada para la administración catastral municipal, integrando cartografía digital y gestión tributaria.</p>
+    <h2>Funcionalidades principales</h2>
+    <ul>
+    <li><p>Mapa interactivo con georreferenciación de predios</p></li>
+    <li><p>Motor de valuación conforme a normativa estatal</p></li>
+    <li><p>Integración con el Registro Público de la Propiedad</p></li>
+    </ul>
+    <h2>Mi contribución</h2>
+    <p>Lideré el diseño de la arquitectura backend en Laravel, el motor de cálculo predial y las integraciones externas.</p>
     ```
 - Mapea `skills` a nombres `name_en` existentes obtenidos con `list-skills` (para reutilizar IDs e iconos). Propón entre 4 y 8 skills principales del proyecto (no una lista infinita).
 

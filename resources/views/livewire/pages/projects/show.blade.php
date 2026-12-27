@@ -1,5 +1,5 @@
 <div>
-    @section('meta_description', $project->excerpt ?? strip_tags($project->description ?? ''))
+    @section('meta_description', $project->excerpt ?? \App\Services\Portfolio\ProjectDescriptionHtml::toPlainText($project->description))
     @if($project->image_url)
         @section('meta_image', asset($project->image_url))
     @endif
@@ -37,8 +37,8 @@
         </x-heading>
 
         @if ($project->description)
-            <div class="text-neo-muted leading-relaxed mb-8 text-base">
-                {!! nl2br(e($project->description)) !!}
+            <div class="prose-neo prose-project text-neo-muted leading-relaxed mb-10 text-base max-w-none">
+                {!! $project->description_html !!}
             </div>
         @endif
 

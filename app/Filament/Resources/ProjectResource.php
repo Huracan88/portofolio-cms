@@ -42,7 +42,7 @@ class ProjectResource extends Resource
                         TextInput::make('title_en')->required()->maxLength(200),
                         TextInput::make('slug')->required()->maxLength(250)->unique(ignoreRecord: true),
                         Textarea::make('excerpt_en')->maxLength(500),
-                        RichEditor::make('description_en'),
+                        self::descriptionRichEditor('description_en'),
                     ])
                     ->afterHeader([
                         TranslateSectionAction::make('es', 'en'),
@@ -51,7 +51,7 @@ class ProjectResource extends Resource
                     ->schema([
                         TextInput::make('title_es')->required()->maxLength(200),
                         Textarea::make('excerpt_es')->maxLength(500),
-                        RichEditor::make('description_es'),
+                        self::descriptionRichEditor('description_es'),
                     ])
                     ->afterHeader([
                         TranslateSectionAction::make('en', 'es'),
@@ -142,6 +142,18 @@ class ProjectResource extends Resource
             'create' => Pages\CreateProject::route('/create'),
             'edit' => Pages\EditProject::route('/{record}/edit'),
         ];
+    }
+
+    private static function descriptionRichEditor(string $name): RichEditor
+    {
+        return RichEditor::make($name)
+            ->toolbarButtons([
+                ['bold', 'italic', 'underline', 'strike', 'link'],
+                ['h2', 'h3'],
+                ['alignStart', 'alignCenter', 'alignJustify'],
+                ['blockquote', 'bulletList', 'orderedList'],
+                ['undo', 'redo'],
+            ]);
     }
 
     private static function mediaPickerAction(?string $collection = null, ?string $event = null): Action

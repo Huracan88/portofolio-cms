@@ -252,3 +252,66 @@ body {
 .prose-neo hr {
     @apply border-neo-line;
 }
+
+/* ── Project rich content ── */
+.prose-neo.prose-project p,
+.prose-neo.prose-project li,
+.prose-neo.prose-project li > p {
+    @apply text-justify hyphens-auto;
+}
+
+.prose-neo.prose-project h2 {
+    @apply mt-10 mb-0 border-b border-neo-line/20 pb-3 font-display text-xl font-bold leading-snug tracking-tight text-neo-text hyphens-none sm:mt-12 sm:text-2xl;
+    text-align: left !important;
+}
+
+.prose-neo.prose-project h3 {
+    @apply mt-8 mb-0 font-display text-lg font-bold leading-snug tracking-tight text-neo-text hyphens-none sm:text-xl;
+    text-align: left !important;
+}
+
+.prose-neo.prose-project > h2:first-child,
+.prose-neo.prose-project > h3:first-child {
+    @apply mt-0;
+}
+
+.prose-neo.prose-project > h2 + p,
+.prose-neo.prose-project > h2 + ul {
+    @apply mt-4;
+}
+
+.prose-neo.prose-project > h3 + p,
+.prose-neo.prose-project > h3 + ul {
+    @apply mt-3;
+}
+
+.prose-neo.prose-project > p + p,
+.prose-neo.prose-project > p + ul,
+.prose-neo.prose-project > ul + p {
+    @apply mt-6;
+}
+
+.prose-neo.prose-project ul {
+    @apply pl-6;
+    list-style-type: square;
+}
+
+.prose-neo.prose-project li {
+    @apply mt-0;
+}
+
+.prose-neo.prose-project li + li {
+    @apply mt-2.5;
+}
+
+.prose-neo.prose-project li::marker {
+    @apply text-neo-text;
+}
+
+.prose-neo.prose-project li > p {
+    @apply mt-0;
+}
+
+.prose-neo.prose-project li > p + p {
+    @apply mt-2;
+}
