@@ -267,5 +267,21 @@
     "Profile Information": "Profile Information",
     "Update your account's profile information and email address.": "Update your account's profile information and email address.",
     "Update Password": "Update Password",
-    "Ensure your account is using a long, random password to stay secure.": "Ensure your account is using a long, random password to stay secure."
+    "Ensure your account is using a long, random password to stay secure.": "Ensure your account is using a long, random password to stay secure.",
+    "Security check": "Security check",
+    "SENDING...": "Sending...",
+    "Too many messages sent. Please try again in :seconds seconds.": "Too many messages sent. Please try again in :seconds seconds.",
+    "Please complete the security verification.": "Please complete the security verification.",
+    "Security verification failed. Please try again.": "Security verification failed. Please try again.",
+    "Please enter your name.": "Please enter your name.",
+    "Your name must be at least 2 characters.": "Your name must be at least 2 characters.",
+    "Your name may not be greater than 255 characters.": "Your name may not be greater than 255 characters.",
+    "Please enter your email address.": "Please enter your email address.",
+    "Please enter a valid email address.": "Please enter a valid email address.",
+    "Your email may not be greater than 255 characters.": "Your email may not be greater than 255 characters.",
+    "The subject must be at least 2 characters.": "The subject must be at least 2 characters.",
+    "The subject may not be greater than 255 characters.": "The subject may not be greater than 255 characters.",
+    "Please enter a message.": "Please enter a message.",
+    "The message must be at least 10 characters.": "The message must be at least 10 characters.",
+    "The message may not be greater than 5000 characters.": "The message may not be greater than 5000 characters."
 }

@@ -26,6 +26,11 @@
             --tw-ring-offset-color: #121212;
         }
     </style>
+
+    @if (request()->routeIs('contact') && app(\App\Services\TurnstileVerifier::class)->isEnabled())
+        <link rel="preconnect" href="https://challenges.cloudflare.com" />
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+    @endif
 </head>
 <body class="min-h-screen flex flex-col bg-neo-bg text-neo-text font-sans overflow-x-clip">
 

@@ -1,10 +1,13 @@
 <?php
 
 use App\Livewire\Pages\Contact;
+use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
 use App\Models\Post;
 use App\Models\Project;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
@@ -138,38 +141,60 @@ test('contact page renders successfully', function () {
     $response->assertSee('Contact');
 });
 
-test('contact form submits and saves to database', function () {
+test('contact form submits, saves to database and sends notification email', function () {
     $this->seed();
+    Mail::fake();
+    RateLimiter::clear('contact-submit:'.sha1('127.0.0.1'));
+    config(['services.turnstile.site_key' => null, 'services.turnstile.secret_key' => null]);
+
     Livewire::test(Contact::class)
         ->set('name', 'John Doe')
         ->set('email', 'john@example.com')
         ->set('subject', 'Test Subject')
         ->set('message', 'This is a test message with enough length to pass validation.')
+        ->set('formRenderedAt', now()->subSeconds(10)->timestamp)
         ->call('submit')
         ->assertSet('sent', true);
+
     expect(ContactMessage::where('email', 'john@example.com')->count())->toBe(1);
+
+    Mail::assertSent(ContactMessageReceived::class, function (ContactMessageReceived $mail) {
+        return $mail->contactMessage->email === 'john@example.com'
+            && $mail->contactMessage->name === 'John Doe';
+    });
 });
 
 test('contact form validates required fields', function () {
     $this->seed();
+    RateLimiter::clear('contact-submit:'.sha1('127.0.0.1'));
+    config(['services.turnstile.site_key' => null, 'services.turnstile.secret_key' => null]);
+
     Livewire::test(Contact::class)
         ->set('name', '')
         ->set('email', '')
         ->set('message', '')
+        ->set('formRenderedAt', now()->subSeconds(10)->timestamp)
         ->call('submit')
         ->assertHasErrors(['name', 'email', 'message']);
 });
 
-test('contact form honeypot rejects silently', function () {
+test('contact form honeypot rejects silently and does not send email', function () {
     $this->seed();
+    Mail::fake();
+    RateLimiter::clear('contact-submit:'.sha1('127.0.0.1'));
+    config(['services.turnstile.site_key' => null, 'services.turnstile.secret_key' => null]);
+
     Livewire::test(Contact::class)
         ->set('name', 'Bot')
         ->set('email', 'bot@example.com')
         ->set('message', 'This is a spam message that should be caught by the honeypot.')
         ->set('website', 'https://spam.com')
+        ->set('formRenderedAt', now()->subSeconds(10)->timestamp)
         ->call('submit')
         ->assertSet('sent', true);
+
     expect(ContactMessage::where('email', 'bot@example.com')->count())->toBe(0);
+    Mail::assertNothingSent();
 });
 
 test('locale switch changes app locale', function () {

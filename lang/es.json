@@ -267,5 +267,21 @@
     "Profile Information": "Información del perfil",
     "Update your account's profile information and email address.": "Actualiza la información de tu perfil y dirección de correo electrónico.",
     "Update Password": "Actualizar contraseña",
-    "Ensure your account is using a long, random password to stay secure.": "Asegúrate de que tu cuenta utilice una contraseña larga y aleatoria para mantenerla segura."
+    "Ensure your account is using a long, random password to stay secure.": "Asegúrate de que tu cuenta utilice una contraseña larga y aleatoria para mantenerla segura.",
+    "Security check": "Verificación de seguridad",
+    "SENDING...": "Enviando...",
+    "Too many messages sent. Please try again in :seconds seconds.": "Demasiados mensajes enviados. Inténtalo de nuevo en :seconds segundos.",
+    "Please complete the security verification.": "Completa la verificación de seguridad.",
+    "Security verification failed. Please try again.": "La verificación de seguridad ha fallado. Inténtalo de nuevo.",
+    "Please enter your name.": "Por favor, introduce tu nombre.",
+    "Your name must be at least 2 characters.": "Tu nombre debe tener al menos 2 caracteres.",
+    "Your name may not be greater than 255 characters.": "Tu nombre no puede superar los 255 caracteres.",
+    "Please enter your email address.": "Por favor, introduce tu correo electrónico.",
+    "Please enter a valid email address.": "Introduce una dirección de correo electrónico válida.",
+    "Your email may not be greater than 255 characters.": "El correo electrónico no puede superar los 255 caracteres.",
+    "The subject must be at least 2 characters.": "El asunto debe tener al menos 2 caracteres.",
+    "The subject may not be greater than 255 characters.": "El asunto no puede superar los 255 caracteres.",
+    "Please enter a message.": "Por favor, escribe un mensaje.",
+    "The message must be at least 10 characters.": "El mensaje debe tener al menos 10 caracteres.",
+    "The message may not be greater than 5000 characters.": "El mensaje no puede superar los 5000 caracteres."
 }
