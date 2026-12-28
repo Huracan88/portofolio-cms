@@ -15,7 +15,9 @@ test('home displays updated Spanish copy and location', function (): void {
     expect(Profile::first()->location)->toBe('Quintana Roo, México')
         ->and(Skill::where('is_visible', true)->count())->toBe(23);
 
-    $response->assertSee('Quintana Roo, México')
+    $response->assertSee('Andrés Pinto')
+        ->assertDontSee('Adrián Pinto Cámara')
+        ->assertSee('Quintana Roo, México')
         ->assertSee('Construyendo soluciones web a medida desde 2008')
         ->assertSee('Una selección de mis mejores proyectos')
         ->assertSee('afilado durante más de 17 años de despliegues en producción')
@@ -54,4 +56,16 @@ test('profile location data migration updates legacy Chetumal value', function (
 
     $migration->down();
     expect($profile->fresh()->location)->toBe('Chetumal, Quintana Roo, México');
+});
+
+test('profile full name data migration normalizes legacy long name', function (): void {
+    $profile = Profile::factory()->create(['full_name' => 'Andrés Adrián Pinto Cámara']);
+
+    $migration = require database_path('migrations/2026_12_28_150556_normalize_profile_full_name.php');
+
+    $migration->up();
+    expect($profile->fresh()->full_name)->toBe('Andrés Pinto');
+
+    $migration->down();
+    expect($profile->fresh()->full_name)->toBe('Andrés Adrián Pinto Cámara');
 });
