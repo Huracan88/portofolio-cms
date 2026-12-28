@@ -30,7 +30,7 @@
                 <p class="mt-4 text-sm text-neo-muted">{{ $profile?->title ?? __('Fullstack Developer & Software Engineer') }}</p>
                 <p class="mt-2 flex items-center gap-1.5 text-sm text-neo-muted/80">
                     <x-svg-icon name="location" class="w-4 h-4 shrink-0" />
-                    {{ $profile?->location ?? __('Chetumal, Quintana Roo, México') }}
+                    {{ $profile?->location ?? __('Quintana Roo, México') }}
                 </p>
             </div>
 

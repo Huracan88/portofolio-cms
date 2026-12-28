@@ -77,11 +77,11 @@
                     </h1>
 
                     <p class="mt-4 sm:mt-6 font-mono text-[11px] sm:text-sm tracking-wider sm:tracking-widest text-neo-muted uppercase break-words">
-                        [ {{ $profile?->full_name ?? 'Andrés Pinto' }} ] — {{ $profile?->location ?? __('Chetumal, Quintana Roo, México') }}
+                        [ {{ $profile?->full_name ?? 'Andrés Pinto' }} ] — {{ $profile?->location ?? __('Quintana Roo, México') }}
                     </p>
 
                     <p class="mx-auto mt-3 sm:mt-4 max-w-xl text-sm sm:text-base text-neo-muted lg:mx-0">
-                        {{ __('Building custom web solutions since 2008 across government and enterprise sectors.') }}
+                        {{ __('Building custom web solutions since 2008') }}
                     </p>
 
                     {{-- CTAs --}}
@@ -319,7 +319,7 @@
                 <h2 class="mt-2.5 sm:mt-3 font-display-heavy text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neo-text uppercase">
                     {{ __('FEATURED WORK') }}
                 </h2>
-                <p class="mt-2.5 sm:mt-3 max-w-xl text-sm sm:text-base text-neo-muted">{{ __('A selection of my best projects across government and enterprise.') }}</p>
+                <p class="mt-2.5 sm:mt-3 max-w-xl text-sm sm:text-base text-neo-muted">{{ __('A selection of my best projects') }}</p>
             </div>
             <a href="{{ route('projects.index') }}" wire:navigate class="w-full sm:w-auto inline-flex shrink-0 items-center justify-center gap-2 border-2 border-neo-text px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-neo-text shadow-neo-sm transition-all duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:bg-neo-text hover:text-neo-bg active:translate-x-0 active:translate-y-0 active:shadow-none text-center">
                 {{ __('VIEW ALL PROJECTS') }} →
@@ -396,7 +396,7 @@
             <div class="text-center">
                 <p class="font-mono text-xs font-bold tracking-[0.3em] text-neo-muted uppercase">// {{ __('ATTRIBUTES') }}</p>
                 <h2 class="mt-2.5 sm:mt-3 font-display-heavy text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neo-text uppercase">{{ __('TECH & SKILLS') }}</h2>
-                <p class="mx-auto mt-2.5 sm:mt-3 max-w-xl text-sm sm:text-base text-neo-muted">{{ __('My arsenal, sharpened over 17+ years of production deployments.') }}</p>
+                <p class="mx-auto mt-2.5 sm:mt-3 max-w-xl text-sm sm:text-base text-neo-muted">{{ __('sharpened over 17+ years of production deployments') }}</p>
             </div>
 
             {{-- Stat blocks --}}
@@ -469,7 +469,7 @@
             <h2 class="mx-auto mt-3 sm:mt-4 max-w-3xl font-display-heavy text-2xl xs:text-3xl sm:text-4xl lg:text-5xl tracking-tight text-neo-text uppercase leading-tight sm:leading-none">
                 {{ __('READY TO BUILD SOMETHING AMAZING') }}
             </h2>
-            <p class="mx-auto mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base text-neo-muted">{{ __('Let\'s turn your idea into production-ready software. No bureaucracy, just clean engineering.') }}</p>
+            <p class="mx-auto mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base text-neo-muted">{{ __('Let\'s turn your idea into production-ready solution') }}</p>
 
             <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
                 <a href="{{ route('contact') }}" wire:navigate class="group inline-flex items-center justify-center gap-2 bg-neo-text px-6 py-3.5 sm:px-8 sm:py-4 font-mono text-xs font-bold uppercase tracking-widest text-neo-bg border-2 border-neo-text shadow-neo transition-all duration-150 hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0 active:shadow-none w-full sm:w-auto text-center">

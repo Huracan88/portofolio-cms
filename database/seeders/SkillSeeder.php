@@ -38,7 +38,7 @@ class SkillSeeder extends Seeder
         foreach ($skills as $skill) {
             Skill::updateOrCreate(
                 ['name_en' => $skill['name_en']],
-                $skill
+                [...$skill, 'is_visible' => true],
             );
         }
     }
